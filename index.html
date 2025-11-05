@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Elite Shoes - Premium Footwear Collection</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <!-- Firebase SDKs -->
+        <script
+            src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+        <script
+            src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Elite Shoes</h1>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <span id="cart-icon">Cart <span id="cart-count">0</span></span>
+                <a href="#contact"></a>
+            </nav>
+        </header>
+
+        <section id="home">
+            <h2>Welcome to Elite Shoes – Your Premium Footwear Destination</h2>
+            <p>Discover the latest collections from top brands with style and
+                comfort.</p>
+            <div class="slider">
+                <div class="slides">
+                    <div class="slide"><img
+                            src="https://s3-alpha.figma.com/hub/file/5742766467/4edb970d-49b2-4c88-a4f7-3a1efbfd09b8-cover.png"
+                            alt="Nike Collection"></div>
+                    <div class="slide"><img
+                            src="https://i.ytimg.com/vi/0JxhM7V5qwI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBC2v6ogUrtkx0AMzDw5JUN552vag"
+                            alt="Adidas Collection"></div>
+                    <div class="slide"><img
+                            src="https://straatosphere.com/wp-content/uploads/2023/02/puma-booth-update-.jpg"
+                            alt="Puma Collection"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="featured">
+            <h2>Featured Products</h2>
+            <p>Check out our handpicked selections from each brand.</p>
+            <div class="products-grid">
+                <!-- Example featured: one from each -->
+                <div class="product">
+                    <img
+                        src="https://cdn11.bigcommerce.com/s-orglemg8yb/images/stencil/1280x1280/products/3871/14530/nike-air-max-86-junior-golf-shoes-white__78847.1740865001.jpg?c=1"
+                        alt="Nike Air Max">
+                    <h3>Nike Air Max</h3>
+                    <p>$150</p>
+                    <button onclick="showDetails(0)">View Details</button>
+                    <button onclick="addToCart(0)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://cdn.shopify.com/s/files/1/0129/6942/files/adidas-womens-ultraboost-light.jpg?v=1682455674"
+                        alt="Adidas Ultraboost">
+                    <h3>Adidas Ultraboost</h3>
+                    <p>$180</p>
+                    <button onclick="showDetails(6)">View Details</button>
+                    <button onclick="addToCart(6)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://www.runningshoesguru.com/wp-content/uploads/2023/01/Puma-Fast-R-Nitro-Elite-13-1.jpeg"
+                        alt="Puma Fast-R">
+                    <h3>Puma Fast-R</h3>
+                    <p>$160</p>
+                    <button onclick="showDetails(12)">View Details</button>
+                    <button onclick="addToCart(12)">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="nike" style="background-color: #000; color: #fff;">
+            <h2>Nike Shoes Collection</h2>
+            <div class="products-grid">
+                <div class="product">
+                    <img
+                        src="https://cdn11.bigcommerce.com/s-orglemg8yb/images/stencil/1280x1280/products/3871/14530/nike-air-max-86-junior-golf-shoes-white__78847.1740865001.jpg?c=1"
+                        alt="Nike Air Max">
+                    <h3>Nike Air Max</h3>
+                    <p>$150</p>
+                    <button onclick="showDetails(0)">View Details</button>
+                    <button onclick="addToCart(0)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://cdn11.bigcommerce.com/s-orglemg8yb/images/stencil/1280x1280/products/3871/14530/nike-air-max-86-junior-golf-shoes-white__78847.1740865001.jpg?c=1"
+                        alt="Nike Pegasus">
+                    <h3>Nike Pegasus</h3>
+                    <p>$130</p>
+                    <button onclick="showDetails(1)">View Details</button>
+                    <button onclick="addToCart(1)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://cdn.fleetfeet.com/productFull/products/HQ3504-100_left.jpg"
+                        alt="Nike Vaporfly">
+                    <h3>Nike Vaporfly</h3>
+                    <p>$200</p>
+                    <button onclick="showDetails(2)">View Details</button>
+                    <button onclick="addToCart(2)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://static.nike.com/a/images/f_auto,cs_srgb/w_1920,c_limit/89c121fc-3d07-4de0-aef6-bcc9c2764a2c/air-jordan-1-2022-lost-and-found-chicago-the-inspiration-behind-the-design.jpg"
+                        alt="Nike Jordan 1">
+                    <h3>Nike Jordan 1</h3>
+                    <p>$180</p>
+                    <button onclick="showDetails(3)">View Details</button>
+                    <button onclick="addToCart(3)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://cdn.runrepeat.com/storage/gallery/product_content/25696/nike-dunk-low-review-21438139-main.jpg"
+                        alt="Nike Dunk Low">
+                    <h3>Nike Dunk Low</h3>
+                    <p>$110</p>
+                    <button onclick="showDetails(4)">View Details</button>
+                    <button onclick="addToCart(4)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://m.media-amazon.com/images/I/61-lc6sCG7L._AC_UY900_.jpg"
+                        alt="Nike React Element">
+                    <h3>Nike React Element</h3>
+                    <p>$140</p>
+                    <button onclick="showDetails(5)">View Details</button>
+                    <button onclick="addToCart(5)">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="adidas">
+            <h2>Adidas Shoes Collection</h2>
+            <div class="products-grid">
+                <div class="product">
+                    <img
+                        src="https://cdn.shopify.com/s/files/1/0129/6942/files/adidas-womens-ultraboost-light.jpg?v=1682455674"
+                        alt="Adidas Ultraboost">
+                    <h3>Adidas Ultraboost</h3>
+                    <p>$180</p>
+                    <button onclick="showDetails(6)">View Details</button>
+                    <button onclick="addToCart(6)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://assets.adidas.com/videos/w_600,f_auto,q_auto/3c259bcd6e2441048460d2e0a3d32123_d98c/Samba_OG_Shoes_White_ID0478_video.jpg"
+                        alt="Adidas Samba">
+                    <h3>Adidas Samba</h3>
+                    <p>$100</p>
+                    <button onclick="showDetails(7)">View Details</button>
+                    <button onclick="addToCart(7)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://www.shoepalace.com/cdn/shop/files/c04fa8121f27ced22fae9a0753a9c6c5_2048x2048.jpg?v=1742596689&title=adidas-hq8707-campus-00s-mens-lifestyle-shoes-grey-white"
+                        alt="Adidas Campus">
+                    <h3>Adidas Campus</h3>
+                    <p>$120</p>
+                    <button onclick="showDetails(8)">View Details</button>
+                    <button onclick="addToCart(8)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://assets.adidas.com/videos/w_600,f_auto,q_auto/ee8a6977a73b48bdb5ec2713d7c6a289_d98c/Stan_Smith_Shoes_White_M20324_video.jpg"
+                        alt="Adidas Stan Smith">
+                    <h3>Adidas Stan Smith</h3>
+                    <p>$90</p>
+                    <button onclick="showDetails(9)">View Details</button>
+                    <button onclick="addToCart(9)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://m.media-amazon.com/images/I/51rsAZvOm3L._AC_UY900_.jpg"
+                        alt="Adidas Yeezy">
+                    <h3>Adidas Yeezy</h3>
+                    <p>$220</p>
+                    <button onclick="showDetails(10)">View Details</button>
+                    <button onclick="addToCart(10)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://m.media-amazon.com/images/I/518KIUsflZL._AC_UY900_.jpg"
+                        alt="Adidas Gazelle">
+                    <h3>Adidas Gazelle</h3>
+                    <p>$110</p>
+                    <button onclick="showDetails(11)">View Details</button>
+                    <button onclick="addToCart(11)">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="puma" style="background-color: #000; color: #fff;">
+            <h2>Puma Shoes Collection</h2>
+            <div class="products-grid">
+                <div class="product">
+                    <img
+                        src="https://www.runningshoesguru.com/wp-content/uploads/2023/01/Puma-Fast-R-Nitro-Elite-13-1.jpeg"
+                        alt="Puma Fast-R">
+                    <h3>Puma Fast-R</h3>
+                    <p>$160</p>
+                    <button onclick="showDetails(12)">View Details</button>
+                    <button onclick="addToCart(12)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://runningmagazine.ca/wp-content/uploads/2024/08/24AW_RUN_Fast-RB_Q1_Product_1714.jpg"
+                        alt="Puma Runner">
+                    <h3>Puma Runner</h3>
+                    <p>$90</p>
+                    <button onclick="showDetails(13)">View Details</button>
+                    <button onclick="addToCart(13)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://about.puma.com/sites/default/files/media/news/images/24aw-run-fast-rb-ftw-group-7550-rgb.jpg"
+                        alt="Puma Nitro">
+                    <h3>Puma Nitro</h3>
+                    <p>$140</p>
+                    <button onclick="showDetails(14)">View Details</button>
+                    <button onclick="addToCart(14)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://i.ebayimg.com/images/g/MlgAAOSwM4xhutOo/s-l1200.jpg"
+                        alt="Puma Suede">
+                    <h3>Puma Suede</h3>
+                    <p>$80</p>
+                    <button onclick="showDetails(15)">View Details</button>
+                    <button onclick="addToCart(15)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://m.media-amazon.com/images/I/51ikyGG7F-L._AC_UY900_.jpg"
+                        alt="Puma RS-X">
+                    <h3>Puma RS-X</h3>
+                    <p>$120</p>
+                    <button onclick="showDetails(16)">View Details</button>
+                    <button onclick="addToCart(16)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img
+                        src="https://m.media-amazon.com/images/I/61yydh-bKFL._AC_UY900_.jpg"
+                        alt="Puma Cali">
+                    <h3>Puma Cali</h3>
+                    <p>$100</p>
+                    <button onclick="showDetails(17)">View Details</button>
+                    <button onclick="addToCart(17)">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Elite Shoes</h2>
+            <p>We are a premier online store specializing in high-quality
+                footwear from leading brands like Nike, Adidas, and Puma. Our
+                mission is to provide stylish, comfortable, and durable shoes
+                for every occasion. With a focus on customer satisfaction, we
+                offer the latest collections, competitive prices, and seamless
+                shopping experience.</p>
+            <p>Founded in 2023, Elite Shoes has grown to become a trusted name
+                in the footwear industry, serving thousands of happy customers
+                worldwide.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" required
+                    rows="6"></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+
+        <!-- Details Modal -->
+        <div id="details-modal" class="modal">
+            <div class="modal-content">
+                <span class="close"
+                    onclick="closeModal('details-modal')">&times;</span>
+                <img id="detail-img" src alt="Product"
+                    style="width:100%; height:350px; object-fit:contain; border-radius:10px;">
+                <h3 id="detail-name"></h3>
+                <p id="detail-desc"></p>
+                <p id="detail-price"></p>
+            </div>
+        </div>
+
+        <!-- Cart Modal -->
+        <div id="cart-modal" class="modal">
+            <div class="modal-content">
+                <span class="close"
+                    onclick="closeModal('cart-modal')">&times;</span>
+                <h2>Your Shopping Cart</h2>
+                <ul id="cart-items"></ul>
+                <p>Total: <span id="cart-total">$0</span></p>
+                <button onclick="orderBtn()">place order</button>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2025 Elite Shoes. All rights reserved. | Designed with
+            passion.
+        </footer>
+
+        <script src="app.js"></script>
+        <script src="firebaseConfig.js"></script>
+    </body>
+</html>
